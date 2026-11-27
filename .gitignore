@@ -1,0 +1,39 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Personal data, logs, backups, caches
+data/
+logs/
+backups/
+*.db
+*.sqlite
+*.log
+
+# Local neural/voice model binaries (download separately)
+assets/voices/*.onnx
+assets/voices/*.onnx.json
+*.onnx
+*.bin
+*.gguf
+*.pt
+*.pkl
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+.claude/

@@ -1,0 +1,35 @@
+/* JARVIS AI - Default Dark Navy Futuristic QSS Stylesheet (valid concrete Qt QSS) */
+QMainWindow, QWidget {
+    background-color: #070B14;
+    color: #E2E8F0;
+    font-family: -apple-system, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+}
+
+QPushButton {
+    background-color: #131E34;
+    color: #E2E8F0;
+    border: 1px solid #223254;
+    border-radius: 9px;
+    padding: 7px 14px;
+}
+
+QPushButton:hover {
+    background-color: #1A2844;
+    border-color: #06B6D4;
+}
+
+QPushButton#primaryButton {
+    background-color: #06B6D4;
+    color: #04101B;
+    border: none;
+    font-weight: 700;
+}
+
+QLineEdit, QPlainTextEdit, QTextEdit {
+    background-color: #0B1222;
+    color: #F1F5F9;
+    border: 1px solid #1F2E4D;
+    border-radius: 9px;
+    padding: 8px 12px;
+}
