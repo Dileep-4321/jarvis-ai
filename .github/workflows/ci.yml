@@ -8,7 +8,7 @@ on:
 
 jobs:
   validate-and-test:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -22,9 +22,6 @@ jobs:
       - name: Validate Python syntax across all modules
         run: |
           python -c "import py_compile, pathlib; files = sorted(pathlib.Path('.').rglob('*.py')); [py_compile.compile(str(f), doraise=True) for f in files]; print(f'Syntax OK for {len(files)} Python files')"
-
-      - name: Install PortAudio system library
-        run: sudo apt-get update && sudo apt-get install -y libportaudio2
 
       - name: Install core test dependencies
         run: |
