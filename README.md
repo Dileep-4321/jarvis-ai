@@ -158,6 +158,29 @@ Test coverage includes:
 - Real `psutil` system telemetry and application allowlist (`TestAutomationAndTelemetry`)
 - PySide6 dashboard launch and panel navigation (`TestGUIWidgets`)
 
+## Supported Languages & Recognition Limitations
+
+- **Verified Language Support:** **English (`en`)** — tested using `faster-whisper` (`base.en`, `int8`), `openWakeWord` (`hey_jarvis_v0.1.onnx`), macOS `say` (`Daniel`), and optional Piper English neural TTS (`en_US-lessac-medium`).
+- **Multilingual / Telugu Readiness (Honest Status):** Telugu and Telugu-English code-switched speech are **not currently supported or verified** in this codebase because the default checkpoint is the English-only `base.en` model and intent routing rules in `app/core/planner.py` are English-only. Supporting multilingual speech would require switching to a multilingual Whisper checkpoint (`small` or `medium`), expanding multilingual intent patterns, and validating against recorded audio benchmarks.
+- **Fallback Behavior:** If local Ollama is offline, JARVIS reports the connection status clearly without crashing; if a microphone or wake-word model is unavailable, Push-to-Talk (`Ctrl+L`) and text command input remain fully functional.
+
+## macOS Compatibility & Privacy Permissions
+
+- **Supported OS:** macOS 13 (Ventura), macOS 14 (Sonoma), and macOS 15 (Sequoia) on Apple Silicon (tested on M3) and Intel Macs.
+- **Required Permissions:** Grant **Microphone** access for voice commands, **Automation** for allowlisted app control, and **Screen Recording** only if using explicit screenshot capture under **System Settings -> Privacy & Security**.
+
+## Feature Walkthrough
+
+1. Launch JARVIS via `python3 main.py` or `Start JARVIS.command`.
+2. In **Command Center**, click the glowing Arc Reactor Core (or press `Ctrl+L`) and say or type *"Prepare my workspace for coding"* to watch the multi-step `Action Execution Plan` open VS Code, inspect approved project folders, and check local dev server ports.
+3. Open **Settings & Security** to verify the 3-tier security policy (`SAFE`, `CONFIRM`, `RESTRICTED`) and protected directory blocks.
+
+## Troubleshooting
+
+- **Ollama connection error:** Run `ollama serve` in a terminal and confirm `ollama list` includes `llama3.2:3b` (or update `OLLAMA_MODEL` in `.env`).
+- **Microphone not capturing audio:** Check macOS Microphone permissions for Terminal/Python and verify `MICROPHONE_DEVICE_INDEX` in `.env`.
+- **Piper voice missing:** JARVIS automatically falls back to macOS native `say` (`Daniel`). To enable Piper neural TTS, place `en_US-lessac-medium.onnx` and `.onnx.json` inside `assets/voices/`.
+
 ## Future Enhancements
 
 - Add cross-platform backend adapters for Linux and Windows desktop automation.
