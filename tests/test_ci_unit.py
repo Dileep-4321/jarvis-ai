@@ -15,6 +15,7 @@ from app.automation.system_monitor import SystemMonitor
 from app.core.brain import JarvisBrain
 from app.core.command_router import CommandRouter
 from app.core.permissions import PermissionLevel, PermissionManager
+from app.core.planner import get_action_planner, strip_wake_prefix
 from app.memory.database import MemoryDatabase
 from app.voice.audio_manager import resample_audio
 from app.voice.text_to_speech import clean_text_for_speech
@@ -130,3 +131,24 @@ class TestCIMemoryAndUtilities:
         am = ApplicationManager()
         assert am._is_allowed("Safari") is True
         assert am._is_allowed("UnauthorizedFakeApp123") is False
+
+
+class TestCIActionPlanner:
+    def test_strip_wake_prefix_variants(self):
+        assert strip_wake_prefix("Hey JARVIS, open Safari") == "open Safari"
+        assert strip_wake_prefix("ok jarvis: check battery") == "check battery"
+        assert strip_wake_prefix("open Calculator") == "open Calculator"
+
+    def test_multistep_coding_workspace_plan(self):
+        planner = get_action_planner()
+        plan = planner.plan("Hey JARVIS, prepare my workspace for coding")
+        assert plan is not None
+        assert len(plan.steps) == 3
+        assert plan.steps[0].command == "open_app"
+        assert plan.steps[0].args["app_name"] == "Visual Studio Code"
+        assert plan.steps[1].command == "inspect_project"
+        assert plan.steps[2].command == "check_dev_servers"
+
+    def test_conversational_query_returns_none_for_llm_fallback(self):
+        planner = get_action_planner()
+        assert planner.plan("Explain quicksort time complexity") is None
