@@ -7,6 +7,7 @@ A privacy-first, voice-enabled personal desktop AI assistant for **macOS**, buil
 ![Ollama](https://img.shields.io/badge/LLM-Local_Ollama-000000?style=flat-square)
 ![macOS](https://img.shields.io/badge/Platform-macOS-000000?style=flat-square&logo=apple&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![CI](https://github.com/Dileep-4321/jarvis-ai/actions/workflows/ci.yml/badge.svg)
 
 ---
 
@@ -43,6 +44,16 @@ Most voice assistants rely on cloud servers, lack real desktop integration, or e
 - **PySide6 Command Center GUI & CLI Mode (`app/ui/`, `main.py`):**
   - Multi-panel desktop dashboard (Command Center with reactive Arc Reactor widget, Chat Transcript, System Control, File Assistant, Browser Assistant, Personal Assistant, and Settings & Security).
   - Persistent SQLite conversation memory (`aiosqlite` / `sqlite3` in `app/memory/`).
+
+## Screenshots
+
+| Arc Reactor Command Center | System Control Panel |
+| :---: | :---: |
+| ![Command Center](docs/screenshots/01_command_center.png) | ![System Control](docs/screenshots/02_system_control.png) |
+
+| Settings & 3-Tier Security Policy | Chat Transcript |
+| :---: | :---: |
+| ![Settings & Security](docs/screenshots/03_settings_security.png) | ![Chat Transcript](docs/screenshots/04_chat_transcript.png) |
 
 ## Architecture
 
